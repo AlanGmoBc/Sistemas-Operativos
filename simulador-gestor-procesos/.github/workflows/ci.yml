@@ -1,0 +1,17 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Rust estable
+        uses: dtolnay/rust-toolchain@stable
+      - name: Compilar
+        run: cargo build --verbose
+      - name: Ejecutar pruebas
+        run: cargo test --verbose
